@@ -1,0 +1,178 @@
+1. Custom Exceptions (3 Programs) with Exception Handling
+
+
+(1)class InvalidAgeError(Exception):
+    pass
+
+def check_age(age):
+    if age < 18:
+        raise InvalidAgeError("Age must be 18 or above.")
+    else:
+        print("Eligible to vote.")
+
+try:
+    check_age(16)
+except InvalidAgeError as e:
+    print("Exception:", e)
+
+
+(2)class InvalidPasswordError(Exception):
+    pass
+
+def validate_password(password):
+    if len(password) < 8:
+        raise InvalidPasswordError("Password must contain at least 8 characters.")
+    else:
+        print("Password is valid.")
+
+try:
+    validate_password("abc123")
+except InvalidPasswordError as e:
+    print(e)
+
+
+
+
+(3)class LowBalanceError(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount > balance:
+        raise LowBalanceError("Insufficient balance.")
+    balance -= amount
+    print("Withdrawal successful.")
+    print("Remaining Balance:", balance)
+
+try:
+    withdraw(5000, 7000)
+except LowBalanceError as e:
+    print(e)
+
+
+
+
+2.Inheritance Programs (4 Types)
+
+
+
+
+(1)class Animal:
+    def sound(self):
+        print("Animal makes a sound")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.sound()
+d.bark()
+
+
+
+(2)class Father:
+    def skills1(self):
+        print("Programming")
+
+class Mother:
+    def skills2(self):
+        print("Cooking")
+
+class Child(Father, Mother):
+    def skills3(self):
+        print("Painting")
+
+c = Child()
+c.skills1()
+c.skills2()
+c.skills3()
+
+
+
+(3)class Grandparent:
+    def home(self):
+        print("Grandparent's House")
+
+class Parent(Grandparent):
+    def car(self):
+        print("Parent's Car")
+
+class Child(Parent):
+    def bike(self):
+        print("Child's Bike")
+
+c = Child()
+c.home()
+c.car()
+c.bike()
+
+
+
+
+(4)class Animal:
+    def eat(self):
+        print("Animal eats")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+class Cat(Animal):
+    def meow(self):
+        print("Cat meows")
+
+d = Dog()
+d.eat()
+d.bark()
+
+c = Cat()
+c.eat()
+c.meow()
+
+
+
+
+
+3. File Handling Programs
+
+
+
+(1)f=open("python file.txt","r")
+f1=open("python transfer.txt","w")
+for i in f:
+    f1.write(i)
+f1.close()
+f1=open("python transfer.txt","r")
+print(f1.read()) 
+
+
+
+(2)import csv
+
+with open("students.csv", "w", newline="") as file:
+    writer = csv.writer(file)
+    writer.writerow(["ID", "Name", "Marks"])
+    writer.writerow([101, "Ravi", 90])
+    writer.writerow([102, "Priya", 95])
+
+open("students.csv", "r") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+
+
+
+(3)import json
+
+student = {
+    "ID": 101,
+    "Name": "Ravi",
+    "Marks": 90
+}
+
+with open("student.json", "w") as file:
+    json.dump(student, file, indent=4)
+with open("student.json", "r") as file:
+    data = json.load(file)
+
+print(data)
